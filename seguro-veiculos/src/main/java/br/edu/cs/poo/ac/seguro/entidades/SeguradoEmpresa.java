@@ -27,6 +27,11 @@ public class SeguradoEmpresa extends Segurado {
         return ehLocadoraDeVeiculos;
     }
 
+    /** Alias de compatibilidade com o nome do getter do esqueleto. */
+    public boolean getEhLocadoraDeVeiculos(){
+        return ehLocadoraDeVeiculos;
+    }
+
     public void setEhLocadoraDeVeiculos(boolean ehLocadoraDeVeiculos){
         this.ehLocadoraDeVeiculos = ehLocadoraDeVeiculos;
     }

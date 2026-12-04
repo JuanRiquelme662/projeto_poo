@@ -50,12 +50,12 @@ public class SinistroMediator {
 		String placa = dados.getPlaca();
 		boolean placaInformada = !StringUtils.ehNuloOuBranco(placa);
 		if (!placaInformada) {
-			msgs.add("Placa do Veículo deve ser informada");
+			msgs.add("Placa do Ve\u00edculo deve ser informada");
 		}
 
 		String usuario = dados.getUsuarioRegistro();
 		if (StringUtils.ehNuloOuBranco(usuario)) {
-			msgs.add("Usuário do registro de sinistro deve ser informado");
+			msgs.add("Usu\u00e1rio do registro de sinistro deve ser informado");
 		}
 
 		if (dados.getValorSinistro() <= 0) {
@@ -64,14 +64,14 @@ public class SinistroMediator {
 
 		TipoSinistro tipo = TipoSinistro.getTipoSinistro(dados.getCodigoTipoSinistro());
 		if (tipo == null) {
-			msgs.add("Código do tipo de sinistro inválido");
+			msgs.add("C\u00f3digo do tipo de sinistro inv\u00e1lido");
 		}
 
 		Veiculo veiculo = null;
 		if (placaInformada) {
 			veiculo = daoVeiculo.buscar(placa);
 			if (veiculo == null) {
-				msgs.add("Veículo não cadastrado");
+				msgs.add("Ve\u00edculo n\u00e3o cadastrado");
 			}
 		}
 
@@ -81,13 +81,13 @@ public class SinistroMediator {
 
 		Apolice apolice = buscarApoliceVigente(placa, dh);
 		if (apolice == null) {
-			msgs.add("Não existe apólice vigente para o veículo");
+			msgs.add("N\u00e3o existe ap\u00f3lice vigente para o ve\u00edculo");
 			throw exc;
 		}
 
 		BigDecimal valor = new BigDecimal(dados.getValorSinistro());
 		if (valor.compareTo(apolice.getValorMaximoSegurado()) > 0) {
-			msgs.add("Valor do sinistro não pode ultrapassar o valor máximo segurado constante na apólice");
+			msgs.add("Valor do sinistro n\u00e3o pode ultrapassar o valor m\u00e1ximo segurado constante na ap\u00f3lice");
 			throw exc;
 		}
 
@@ -100,7 +100,7 @@ public class SinistroMediator {
 		sinistro.setSequencial(sequencial);
 
 		if (!daoSinistro.incluir(sinistro)) {
-			msgs.add("Sinistro não pôde ser incluído");
+			msgs.add("Sinistro n\u00e3o p\u00f4de ser inclu\u00eddo");
 			throw exc;
 		}
 		return numero;

@@ -5,7 +5,7 @@ import br.edu.cs.poo.ac.seguro.entidades.SeguradoPessoa;
 
 public class SeguradoPessoaMediator {
 
-	// Singleton: a \u00fanica instância fica guardada aqui.
+	// Singleton: a \u00fanica inst\u00e2ncia fica guardada aqui.
 	private static final SeguradoPessoaMediator instancia = new SeguradoPessoaMediator();
 
 	private SeguradoMediator seguradoMediator = SeguradoMediator.getInstancia();
@@ -33,7 +33,7 @@ public class SeguradoPessoaMediator {
 		return null;
 	}
 
-	// Renda pode ser zero; só negativa é erro.
+	// Renda pode ser zero; s\u00f3 negativa \u00e9 erro.
 	public String validarRenda(double renda) {
 		if (renda < 0) {
 			return "Renda deve ser maior ou igual \u00e0 zero";
@@ -91,7 +91,7 @@ public class SeguradoPessoaMediator {
 		if (msg != null) {
 			return msg;
 		}
-		// dao.alterar devolve false quando o CPF NÃO est\u00e1 cadastrado
+		// dao.alterar devolve false quando o CPF N\u00c3O est\u00e1 cadastrado
 		if (!dao.alterar(seg)) {
 			return "CPF do segurado pessoa n\u00e3o existente";
 		}
@@ -99,7 +99,7 @@ public class SeguradoPessoaMediator {
 	}
 
 	public String excluirSeguradoPessoa(String cpf) {
-		// NÃO validamos o CPF aqui de propósito: o teste test16 exclui o CPF
+		// N\u00c3O validamos o CPF aqui de prop\u00f3sito: o teste test16 exclui o CPF
 		// "07255432089" (d\u00edgito inv\u00e1lido) e espera a mensagem de "n\u00e3o
 		// existente".
 		// Para excluir basta o DAO dizer se existe ou n\u00e3o.
@@ -109,7 +109,7 @@ public class SeguradoPessoaMediator {
 		return null;
 	}
 
-	// Busca é só repassar para o DAO. Devolve null se n\u00e3o achar.
+	// Busca \u00e9 s\u00f3 repassar para o DAO. Devolve null se n\u00e3o achar.
 	public SeguradoPessoa buscarSeguradoPessoa(String cpf) {
 		return dao.buscar(cpf);
 	}

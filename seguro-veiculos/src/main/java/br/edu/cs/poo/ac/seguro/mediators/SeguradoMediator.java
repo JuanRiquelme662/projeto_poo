@@ -36,7 +36,7 @@ public class SeguradoMediator {
 			return "Logradouro deve ser informado";
 		}
 
-		// CEP: obrigatório -> 8 caracteres -> só n\u00fameros
+		// CEP: obrigat\u00f3rio -> 8 caracteres -> s\u00f3 n\u00fameros
 		String cep = endereco.getCep();
 		if (StringUtils.ehNuloOuBranco(cep)) {
 			return "CEP deve ser informado";

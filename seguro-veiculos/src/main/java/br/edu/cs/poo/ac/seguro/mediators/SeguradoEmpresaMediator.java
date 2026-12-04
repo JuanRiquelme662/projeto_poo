@@ -7,7 +7,7 @@ public class SeguradoEmpresaMediator {
 
 	private static final SeguradoEmpresaMediator instancia = new SeguradoEmpresaMediator();
 
-	// Atributos inicializados na própria declara\u00e7\u00e3o
+	// Atributos inicializados na pr\u00f3pria declara\u00e7\u00e3o
 	private SeguradoMediator seguradoMediator = SeguradoMediator.getInstancia();
 	private SeguradoEmpresaDAO dao = new SeguradoEmpresaDAO();
 
@@ -85,7 +85,7 @@ public class SeguradoEmpresaMediator {
 		if (msg != null) {
 			return msg;
 		}
-		// false = o CNPJ NÃO est\u00e1 cadastrado
+		// false = o CNPJ N\u00c3O est\u00e1 cadastrado
 		if (!dao.alterar(seg)) {
 			return "CNPJ do segurado empresa n\u00e3o existente";
 		}
